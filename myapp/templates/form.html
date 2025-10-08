@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h4>Delete</h4>
+    <table border="2">
+        <tr>
+            <th>name</th>
+            <th>age</th>
+            <th>subject</th>
+            <th>DELETE</th>
+        </tr>
+
+        {% for i in uid %}
+        <tr>
+            <td>{{i.name}}</td>
+            <td>{{i.age}}</td>
+            <td>{{i.subject}}</td>
+            <td><a href="{% url 'delete' i.id %}">delete</a></td>
+            
+        </tr>
+        {% endfor %}
+    </table><br>
+
+    <h4>update</h4>
+    <table border="1">
+        <tr>
+            <th>name</th>
+            <th>age</th>
+            <th>subject</th>
+            <th>Update</th>
+        </tr>
+
+            {% for i in uid %}
+        <tr>
+            <form action="{% url 'update' i.id %}" method="post">
+                {% csrf_token %}
+                <td><input type="text" name="name" value="{{i.name}}"></td>
+                <td><input type="text" name="age" value="{{i.age}}"></td>
+                <td><input type="text" name="subject" value="{{i.subject}}"></td>
+                <td><input type="submit" value="Update"></td>
+            </form>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
